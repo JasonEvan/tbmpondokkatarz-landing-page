@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TBM Pondok Kata RZ — Kata Memperluas Cakrawala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --teal: #1a5f6a;
+        --teal-dark: #0d3d46;
+        --gold: #f0b429;
+        --gold-light: #ffd76b;
+        --cream: #faf6ef;
+        --ink: #1a1a18;
+        --muted: #6b6b60;
+        --white: #ffffff;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--cream);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--teal);
+        border-radius: 3px;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 5%;
+        background: rgba(250, 246, 239, 0.93);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(26, 95, 106, 0.12);
+        transition: padding 0.3s;
+      }
+      nav.scrolled {
+        padding: 0.8rem 5%;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+      .nav-logo-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--teal);
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+      }
+      .nav-logo-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: var(--gold);
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .nav-logo-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        color: var(--teal-dark);
+        line-height: 1.15;
+      }
+      .nav-logo-text span {
+        display: block;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.65rem;
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: none;
+        letter-spacing: 0.03em;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--teal);
+      }
+      .nav-cta {
+        background: var(--teal);
+        color: var(--white);
+        padding: 0.55rem 1.4rem;
+        border-radius: 2rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--teal-dark);
+        transform: translateY(-1px);
+      }
+      .nav-hamburger {
+        display: none;
+        cursor: pointer;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .nav-hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--ink);
+        border-radius: 2px;
+      }
+
+      /* HERO */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 7rem 5% 10rem;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          var(--teal-dark) 0%,
+          var(--teal) 55%,
+          #1f7a8c 100%
+        );
+      }
+      .hero-pattern {
+        position: absolute;
+        inset: 0;
+        opacity: 0.07;
+        background-image: repeating-linear-gradient(
+          45deg,
+          var(--gold) 0,
+          var(--gold) 1px,
+          transparent 0,
+          transparent 50%
+        );
+        background-size: 20px 20px;
+      }
+      .hero-blob {
+        position: absolute;
+        right: -8%;
+        top: 10%;
+        width: 55vw;
+        height: 80vh;
+        background: radial-gradient(
+          ellipse,
+          rgba(240, 180, 41, 0.18) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 700px;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(240, 180, 41, 0.2);
+        border: 1px solid rgba(240, 180, 41, 0.4);
+        color: var(--gold-light);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.4rem 1rem;
+        border-radius: 2rem;
+        margin-bottom: 1.5rem;
+        animation: fadeUp 0.6s ease both;
+      }
+      .hero-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.6rem, 6vw, 5rem);
+        line-height: 1.05;
+        color: var(--white);
+        margin-bottom: 1rem;
+        animation: fadeUp 0.7s 0.1s ease both;
+      }
+      .hero-title em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .hero-subtitle {
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.7;
+        max-width: 520px;
+        margin-bottom: 2.5rem;
+        animation: fadeUp 0.7s 0.2s ease both;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        animation: fadeUp 0.7s 0.3s ease both;
+      }
+      .btn-primary {
+        background: var(--gold);
+        color: var(--ink);
+        padding: 0.85rem 2rem;
+        border-radius: 2rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 4px 20px rgba(240, 180, 41, 0.4);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(240, 180, 41, 0.5);
+      }
+      .btn-outline {
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        color: var(--white);
+        padding: 0.85rem 2rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .btn-outline:hover {
+        border-color: var(--white);
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .hero-stats {
+        position: absolute;
+        bottom: 3rem;
+        left: 5%;
+        display: flex;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+        z-index: 2;
+        animation: fadeUp 0.7s 0.4s ease both;
+      }
+      .stat-num {
+        font-family: "Space Mono", monospace;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.55);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-top: 0.25rem;
+      }
+
+      /* SHARED */
+      section {
+        padding: 5rem 5%;
+      }
+      .section-tag {
+        display: inline-block;
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--teal);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+      }
+      .section-tag::before {
+        content: "— ";
+      }
+      h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 1rem;
+      }
+      h2 em {
+        color: var(--teal);
+        font-style: italic;
+      }
+      .section-lead {
+        font-size: 1.05rem;
+        color: var(--muted);
+        line-height: 1.75;
+        max-width: 600px;
+      }
+
+      /* ABOUT */
+      #about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+      .about-card {
+        background: var(--teal);
+        border-radius: 12px;
+        padding: 2.5rem;
+        color: var(--white);
+        position: relative;
+        overflow: hidden;
+      }
+      .about-card::after {
+        content: '"';
+        position: absolute;
+        bottom: -2rem;
+        right: 1rem;
+        font-family: "Playfair Display", serif;
+        font-size: 12rem;
+        color: rgba(255, 255, 255, 0.06);
+        line-height: 1;
+        pointer-events: none;
+      }
+      .about-motto {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-style: italic;
+        color: var(--gold);
+        margin-bottom: 0.75rem;
+      }
+      .about-card p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .about-badge-row {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+      .about-badge {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--white);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.4rem 0.9rem;
+        border-radius: 2rem;
+      }
+      .visi-misi {
+        margin-top: 2rem;
+      }
+      .vm-item {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      .vm-num {
+        flex-shrink: 0;
+        width: 2rem;
+        height: 2rem;
+        background: var(--gold);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .vm-text {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        padding-top: 0.25rem;
+      }
+
+      /* PROGRAMS */
+      #programs {
+        background: var(--ink);
+      }
+      #programs h2 {
+        color: var(--white);
+      }
+      #programs h2 em {
+        color: var(--gold);
+      }
+      #programs .section-tag {
+        color: var(--gold);
+      }
+      #programs .section-lead {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .programs-header {
+        margin-bottom: 3.5rem;
+      }
+      .programs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+      .prog-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 2rem;
+        transition:
+          background 0.3s,
+          border-color 0.3s,
+          transform 0.3s;
+      }
+      .prog-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(240, 180, 41, 0.3);
+        transform: translateY(-4px);
+      }
+      .prog-tag {
+        display: inline-block;
+        font-family: "Space Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.12em;
+        background: rgba(240, 180, 41, 0.12);
+        border-radius: 2rem;
+        padding: 0.3rem 0.8rem;
+        margin-bottom: 1rem;
+      }
+      .prog-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        color: var(--white);
+        margin-bottom: 0.75rem;
+        line-height: 1.25;
+      }
+      .prog-desc {
+        font-size: 0.88rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .prog-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 1.25rem;
+        background: rgba(240, 180, 41, 0.15);
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+      }
+      .prog-icon svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--gold);
+        fill: none;
+        stroke-width: 1.5;
+      }
+
+      /* FACILITIES */
+      #facilities {
+        background: var(--cream);
+      }
+      .facilities-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+      .fac-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .fac-item {
+        display: flex;
+        gap: 1.25rem;
+        align-items: flex-start;
+        background: var(--white);
+        border-radius: 10px;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        transition: box-shadow 0.2s;
+      }
+      .fac-item:hover {
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+      }
+      .fac-icon {
+        flex-shrink: 0;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: var(--teal);
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+      }
+      .fac-icon svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--white);
+        fill: none;
+        stroke-width: 2;
+      }
+      .fac-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 0.2rem;
+      }
+      .fac-detail {
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+      .fac-visual {
+        position: sticky;
+        top: 7rem;
+      }
+      .fac-numbers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .fac-num-card {
+        background: var(--teal);
+        color: var(--white);
+        border-radius: 10px;
+        padding: 1.75rem 1.5rem;
+        text-align: center;
+      }
+      .fac-num-card.wide {
+        grid-column: span 2;
+        background: var(--gold);
+        color: var(--ink);
+      }
+      .fac-num {
+        font-family: "Space Mono", monospace;
+        font-size: 2.2rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .fac-num-label {
+        font-size: 0.72rem;
+        margin-top: 0.4rem;
+        opacity: 0.75;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      /* PARTNERS */
+      #partners {
+        background: var(--white);
+      }
+      .partner-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 2rem;
+      }
+      .partner-pill {
+        background: var(--cream);
+        border: 1px solid rgba(26, 95, 106, 0.15);
+        color: var(--ink);
+        font-size: 0.83rem;
+        font-weight: 500;
+        padding: 0.5rem 1.1rem;
+        border-radius: 2rem;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .partner-pill:hover {
+        background: rgba(26, 95, 106, 0.08);
+        border-color: var(--teal);
+      }
+
+      /* ACHIEVEMENTS */
+      #achievements {
+        background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      }
+      #achievements h2 {
+        color: var(--white);
+      }
+      #achievements h2 em {
+        color: var(--gold);
+      }
+      #achievements .section-tag {
+        color: var(--gold);
+      }
+      #achievements .section-lead {
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 3rem;
+      }
+      .achieve-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+      .achieve-card {
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 12px;
+        padding: 2rem;
+      }
+      .achieve-icon {
+        width: 3rem;
+        height: 3rem;
+        background: var(--gold);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        margin-bottom: 1.25rem;
+      }
+      .achieve-icon svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--ink);
+        fill: none;
+        stroke-width: 2;
+      }
+      .achieve-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        color: var(--white);
+        margin-bottom: 0.5rem;
+      }
+      .achieve-desc {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.65;
+      }
+
+      /* TEAM */
+      #team {
+        background: var(--cream);
+      }
+      .team-header {
+        margin-bottom: 3rem;
+      }
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 1.25rem;
+      }
+      .team-card {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .team-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      }
+      .team-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--teal);
+        color: var(--white);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 1rem;
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+      }
+      .team-card.leader .team-avatar {
+        background: var(--gold);
+        color: var(--ink);
+        width: 80px;
+        height: 80px;
+        font-size: 1.7rem;
+      }
+      .team-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.2rem;
+      }
+      .team-role {
+        font-size: 0.75rem;
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+      }
+
+      /* DONASI */
+      #donasi {
+        background: var(--ink);
+      }
+      #donasi .section-tag {
+        color: var(--gold);
+      }
+      #donasi h2 {
+        color: var(--white);
+      }
+      #donasi h2 em {
+        color: var(--gold);
+      }
+      #donasi .section-lead {
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .donasi-inner {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+      .impact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        margin-top: 2.5rem;
+      }
+      .impact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .impact-icon {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: grid;
+        place-items: center;
+      }
+      .impact-icon svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--gold);
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .impact-text {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.45;
+      }
+      .impact-text strong {
+        color: var(--white);
+        font-weight: 600;
+        display: block;
+      }
+
+      /* BRI card */
+      .rek-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .rek-card {
+        background: linear-gradient(
+          135deg,
+          #003f88 0%,
+          #1a60c8 55%,
+          #005baf 100%
+        );
+        border-radius: 20px;
+        padding: 2.2rem 2rem;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.35s cubic-bezier(0.22, 0.68, 0, 1.2),
+          box-shadow 0.35s;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        user-select: none;
+      }
+      .rek-card:hover {
+        transform: translateY(-8px) rotate(0.3deg);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
+      }
+      .rek-circle1 {
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.07);
+        right: -60px;
+        top: -60px;
+        pointer-events: none;
+      }
+      .rek-circle2 {
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
+        right: 50px;
+        top: 70px;
+        pointer-events: none;
+      }
+      .rek-shine {
+        position: absolute;
+        top: 0;
+        left: -110%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          105deg,
+          transparent 40%,
+          rgba(255, 255, 255, 0.1) 50%,
+          transparent 60%
+        );
+        pointer-events: none;
+        transition: left 0.65s ease;
+      }
+      .rek-card:hover .rek-shine {
+        left: 150%;
+      }
+      .rek-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 1;
+      }
+      .rek-bank-label {
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.45);
+        margin-bottom: 0.35rem;
+      }
+      .rek-bank-name {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1;
+      }
+      .rek-chip {
+        width: 40px;
+        height: 30px;
+        background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+      }
+      .rek-chip::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(139, 90, 0, 0.35);
+        transform: translateY(-50%);
+      }
+      .rek-chip::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: rgba(139, 90, 0, 0.35);
+        transform: translateX(-50%);
+      }
+      .rek-number {
+        position: relative;
+        z-index: 1;
+        font-family: "Space Mono", monospace;
+        font-size: 1.25rem;
+        letter-spacing: 0.18em;
+        color: var(--white);
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        margin-bottom: 0.4rem;
+      }
+      .rek-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        position: relative;
+        z-index: 1;
+        margin-top: 1.75rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .rek-holder-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        margin-bottom: 0.3rem;
+      }
+      .rek-holder-name {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--white);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .rek-copy-btn {
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: var(--white);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: "DM Sans", sans-serif;
+        backdrop-filter: blur(6px);
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.15s;
+        white-space: nowrap;
+      }
+      .rek-copy-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .rek-copy-btn:active {
+        transform: scale(0.94);
+      }
+      .rek-copy-btn.copied {
+        background: rgba(240, 180, 41, 0.35);
+        border-color: rgba(240, 180, 41, 0.5);
+        color: var(--gold-light);
+      }
+      .rek-copy-btn svg {
+        width: 13px;
+        height: 13px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        flex-shrink: 0;
+      }
+      .rek-note {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+      }
+      .rek-note p {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.75;
+      }
+      .rek-note strong {
+        color: var(--gold);
+      }
+
+      /* Toast */
+      #toast {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: var(--teal-dark);
+        color: var(--white);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        border-radius: 2rem;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        z-index: 999;
+        opacity: 0;
+        transition:
+          transform 0.4s cubic-bezier(0.22, 0.68, 0, 1.2),
+          opacity 0.4s;
+        pointer-events: none;
+      }
+      #toast.show {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+      #toast svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--gold);
+        fill: none;
+        stroke-width: 2.5;
+        flex-shrink: 0;
+      }
+
+      /* CONTACT */
+      #contact {
+        background: #111210;
+      }
+      #contact h2 {
+        color: var(--white);
+      }
+      #contact h2 em {
+        color: var(--gold);
+      }
+      #contact .section-tag {
+        color: var(--gold);
+      }
+      #contact .section-lead {
+        color: rgba(255, 255, 255, 0.55);
+        margin-bottom: 3rem;
+      }
+      .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .contact-detail {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .contact-detail-icon {
+        flex-shrink: 0;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+      }
+      .contact-detail-icon svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--gold);
+        fill: none;
+        stroke-width: 2;
+      }
+      .contact-detail-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(255, 255, 255, 0.35);
+        margin-bottom: 0.25rem;
+      }
+      .contact-detail-value {
+        font-size: 0.9rem;
+        color: var(--white);
+        line-height: 1.5;
+      }
+      .social-row {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+      .social-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: var(--white);
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 0.6rem 1.1rem;
+        border-radius: 2rem;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .social-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .social-btn svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--gold);
+        fill: none;
+        stroke-width: 2;
+      }
+      .contact-form {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 2.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.5rem;
+      }
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        padding: 0.8rem 1rem;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: rgba(255, 255, 255, 0.25);
+      }
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: var(--gold);
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .form-group select option {
+        background: #1a1a18;
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      .form-submit {
+        width: 100%;
+        background: var(--gold);
+        color: var(--ink);
+        border: none;
+        border-radius: 2rem;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        padding: 1rem 2rem;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        box-shadow: 0 4px 20px rgba(240, 180, 41, 0.25);
+      }
+      .form-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(240, 180, 41, 0.4);
+      }
+      .form-note {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.35);
+        text-align: center;
+        margin-top: 0.75rem;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--teal-dark);
+        color: rgba(255, 255, 255, 0.5);
+        padding: 2rem 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.82rem;
+      }
+      footer strong {
+        color: var(--white);
+      }
+      footer a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        #about,
+        .facilities-inner,
+        .contact-wrapper,
+        .donasi-inner {
+          grid-template-columns: 1fr;
+        }
+        .fac-visual {
+          position: static;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 700px) {
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .nav-hamburger {
+          display: flex;
+        }
+        .hero-stats {
+          position: static;
+          margin-top: 3rem;
+        }
+        .rek-number {
+          font-size: 1rem;
+          letter-spacing: 0.12em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Toast -->
+    <div id="toast">
+      <svg viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 13l4 4L19 7"
+        />
+      </svg>
+      Nomor rekening tersalin!
+    </div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 6.253v13m0-13C10.833 5.083 9.083 4 7 4a7 7 0 00-5 2v13a7 7 0 015-2c2.083 0 3.833 1.083 5 2.253m0-13C13.167 5.083 14.917 4 17 4a7 7 0 015 2v13a7 7 0 00-5-2c-2.083 0-3.833 1.083-5 2.253"
+            />
+          </svg>
+        </div>
+        <div class="nav-logo-text">
+          Pondok Kata RZ
+          <span>Taman Baca Masyarakat</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#programs">Program</a></li>
+        <li><a href="#facilities">Fasilitas</a></li>
+        <li><a href="#partners">Mitra</a></li>
+        <li><a href="#team">Tim</a></li>
+        <li><a href="#donasi">Donasi</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Hubungi Kami</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-pattern"></div>
+      <div class="hero-blob"></div>
+      <div class="hero-content">
+        <div class="hero-badge">Berdiri sejak 10 Februari 2021</div>
+        <h1 class="hero-title"><em>Kata</em> Memperluas<br />Cakrawala</h1>
+        <p class="hero-subtitle">
+          TBM Pondok Kata RZ adalah ruang belajar masyarakat di Kramatmulya,
+          Kuningan — tempat literasi, budaya lokal, dan kreativitas tumbuh
+          bersama komunitas.
+        </p>
+        <div class="hero-actions">
+          <a href="#programs" class="btn-primary">Lihat Program Kami</a>
+          <a href="#contact" class="btn-outline">Bergabung Bersama</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">8</div>
+          <div class="stat-label">Program Aktif</div>
+        </div>
+        <div>
+          <div class="stat-num">2021</div>
+          <div class="stat-label">Tahun Berdiri</div>
+        </div>
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Mitra Kolaborasi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-visual reveal">
+        <div class="about-card">
+          <div class="about-motto">"Berilmu, Bermanfaat, Berbudaya"</div>
+          <p>
+            Taman Baca Masyarakat (TBM) Pondok Kata RZ berdiri di Desa Bojong
+            Gang Cijambu RT 02/RW 01 No.72 Kramatmulya, Kuningan dengan izin
+            operasional dari Dinas Pendidikan dan Kebudayaan No. 421.10/630/PAUD
+            dan DIKMAS.
+          </p>
+          <div class="about-badge-row">
+            <span class="about-badge">Literasi</span>
+            <span class="about-badge">Budaya Lokal</span>
+            <span class="about-badge">Komunitas</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="section-tag">Tentang Kami</span>
+        <h2>Pusat belajar <em>sepanjang hayat</em></h2>
+        <p class="section-lead">
+          Kami hadir untuk membudayakan literasi, melestarikan nilai kearifan
+          lokal, dan memberdayakan masyarakat sekitar melalui program-program
+          kreatif dan edukatif.
+        </p>
+        <div class="visi-misi">
+          <div class="vm-item">
+            <div class="vm-num">1</div>
+            <div class="vm-text">
+              Mengembangkan Pondok Kata RZ sebagai pusat belajar sepanjang hayat
+            </div>
+          </div>
+          <div class="vm-item">
+            <div class="vm-num">2</div>
+            <div class="vm-text">
+              Mengembangkan kegiatan pembudayaan literasi di masyarakat
+            </div>
+          </div>
+          <div class="vm-item">
+            <div class="vm-num">3</div>
+            <div class="vm-text">
+              Melestarikan nilai-nilai kearifan budaya lokal melalui kegiatan
+              membaca dan permainan tradisional kaulinan badak
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs">
+      <div class="programs-header reveal">
+        <span class="section-tag">Program Kerja</span>
+        <h2>Delapan program <em>bermakna</em></h2>
+        <p class="section-lead">
+          Setiap program dirancang untuk menumbuhkan literasi, cinta lingkungan,
+          dan kemandirian masyarakat Kuningan.
+        </p>
+      </div>
+      <div class="programs-grid">
+        <div class="prog-card reveal">
+          <div class="prog-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
+              />
+            </svg>
+          </div>
+          <div class="prog-tag">BARALAK</div>
+          <div class="prog-name">Belajar di Alam Kuningan</div>
+          <p class="prog-desc">
+            Mengenali lingkungan khususnya di Kuningan dan mengambil pelajaran
+            berharga dari alam sekitar.
+          </p>
+        </div>
+        <div class="prog-card reveal">
+          <div class="prog-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 6.253v13m0-13C10.833 5.083 9.083 4 7 4a7 7 0 00-5 2v13a7 7 0 015-2c2.083 0 3.833 1.083 5 2.253m0-13C13.167 5.083 14.917 4 17 4a7 7 0 015 2v13a7 7 0 00-5-2c-2.083 0-3.833 1.083-5 2.253"
+              />
+            </svg>
+          </div>
+          <div class="prog-tag">CIRENG GARING</div>
+          <div class="prog-name">
+            Cerita, Dongeng, Gambar &amp; Membaca Nyaring
+          </div>
+          <p class="prog-desc">
+            Menumbuhkan minat baca dan kreativitas anak melalui dongeng, cerita,
+            menggambar, dan membaca nyaring.
+          </p>
+        </div>
+        <div class="prog-card reveal">
+          <div class="prog-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+              />
+            </svg>
+          </div>
+          <div class="prog-tag">WARAH</div>
+          <div class="prog-name">Wisata Sejarah</div>
+          <p class="prog-desc">
+            Mengenalkan sejarah-sejarah yang ada di Kuningan agar masyarakat
+            tidak terputus dari akar budayanya.
+          </p>
+        </div>
+        <div class="prog-card reveal">
+          <div class="prog-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <div class="prog-tag">KULAK</div>
+          <div class="prog-name">Kaulinan Barudak</div>
+          <p class="prog-desc">
+            Melestarikan permainan tradisional anak-anak agar warisan budaya
+            lokal tetap hidup di generasi mendatang.
+          </p>
+        </div>
+        <div class="prog-card reveal">
+          <div class="prog-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <div class="prog-tag">E-LING</div>
+          <div class="prog-name">Edukasi Lingkungan</div>
+          <p class="prog-desc">
+            Menumbuhkan kesadaran anggota TBM untuk menjaga lingkungan
+            sekitarnya agar tetap bersih dan lestari.
+          </p>
+        </div>
+        <div class="prog-card reveal">
+          <div class="prog-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              />
+            </svg>
+          </div>
+          <div class="prog-tag">TAMPAH</div>
+          <div class="prog-name">Tabungan Sampah</div>
+          <p class="prog-desc">
+            Anggota TBM menabung sampah anorganik saat datang ke TBM agar tidak
+            membuangnya sembarangan.
+          </p>
+        </div>
+        <div class="prog-card reveal">
+          <div class="prog-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <div class="prog-tag">E-DI</div>
+          <div class="prog-name">Edukasi Digital</div>
+          <p class="prog-desc">
+            Mengenalkan penggunaan alat elektronik seperti HP, Laptop, dan
+            perangkat digital lainnya kepada masyarakat.
+          </p>
+        </div>
+        <div class="prog-card reveal">
+          <div class="prog-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+          </div>
+          <div class="prog-tag">RANTANG</div>
+          <div class="prog-name">Rangkul Tetangga</div>
+          <p class="prog-desc">
+            Merangkul masyarakat penerima PKH agar mandiri dan mampu membangun
+            bisnis untuk meningkatkan kesejahteraan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACILITIES -->
+    <section id="facilities">
+      <div class="facilities-inner">
+        <div class="reveal">
+          <span class="section-tag">Fasilitas</span>
+          <h2>Ruang nyaman untuk <em>belajar</em></h2>
+          <p class="section-lead">
+            Kami menyediakan sarana yang mendukung kegiatan belajar dan literasi
+            bagi seluruh anggota dan masyarakat.
+          </p>
+          <div class="fac-list">
+            <div class="fac-item">
+              <div class="fac-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.253v13m0-13C10.833 5.083 9.083 4 7 4a7 7 0 00-5 2v13a7 7 0 015-2c2.083 0 3.833 1.083 5 2.253m0-13C13.167 5.083 14.917 4 17 4a7 7 0 015 2v13a7 7 0 00-5-2c-2.083 0-3.833 1.083-5 2.253"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div class="fac-name">Ruang Perpustakaan</div>
+                <div class="fac-detail">
+                  Koleksi buku bacaan untuk semua kalangan
+                </div>
+              </div>
+            </div>
+            <div class="fac-item">
+              <div class="fac-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div class="fac-name">Komputer</div>
+                <div class="fac-detail">
+                  Tersedia untuk kegiatan edukasi digital
+                </div>
+              </div>
+            </div>
+            <div class="fac-item">
+              <div class="fac-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div class="fac-name">Meja &amp; Kursi Belajar</div>
+                <div class="fac-detail">
+                  Meja lipat dan kursi untuk kegiatan belajar
+                </div>
+              </div>
+            </div>
+            <div class="fac-item">
+              <div class="fac-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path stroke-linecap="round" d="M8 21h8m-4-4v4" />
+                </svg>
+              </div>
+              <div>
+                <div class="fac-name">Papan Tulis</div>
+                <div class="fac-detail">
+                  Sarana pembelajaran visual dan interaktif
+                </div>
+              </div>
+            </div>
+            <div class="fac-item">
+              <div class="fac-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div class="fac-name">Alat Permainan Edukatif</div>
+                <div class="fac-detail">
+                  Permainan yang mendukung tumbuh kembang anak
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fac-visual reveal">
+          <span class="section-tag">Bangunan</span>
+          <h2>Fasilitas <em>lengkap</em></h2>
+          <div class="fac-numbers">
+            <div class="fac-num-card">
+              <div class="fac-num">15m²</div>
+              <div class="fac-num-label">Luas Tanah</div>
+            </div>
+            <div class="fac-num-card">
+              <div class="fac-num">15m²</div>
+              <div class="fac-num-label">Luas Bangunan</div>
+            </div>
+            <div class="fac-num-card wide">
+              <div class="fac-num" style="font-size: 1rem">No. 421.10/630</div>
+              <div class="fac-num-label">
+                Izin PAUD &amp; DIKMAS — Dinas Pendidikan &amp; Kebudayaan
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section id="partners">
+      <div class="reveal">
+        <span class="section-tag">Mitra</span>
+        <h2>Berkolaborasi untuk <em>dampak</em> lebih luas</h2>
+        <p class="section-lead">
+          TBM Pondok Kata RZ telah menjalin kerja sama dengan berbagai institusi
+          pendidikan, lembaga sosial, dan UMKM lokal.
+        </p>
+        <div class="partner-list">
+          <span class="partner-pill"
+            >Dinas Kearsipan &amp; Perpustakaan Kab. Kuningan</span
+          >
+          <span class="partner-pill">STKIP Muhammadiyah Kuningan</span>
+          <span class="partner-pill">Sekolah Alam Bratakasian</span>
+          <span class="partner-pill">DT Peduli</span>
+          <span class="partner-pill">SAN Chapter Kuningan</span>
+          <span class="partner-pill">SD Bojong</span>
+          <span class="partner-pill">Yayasan Hibar Budaya</span>
+          <span class="partner-pill">Kampung Lukis Tundagan</span>
+          <span class="partner-pill">Beger</span>
+          <span class="partner-pill">Sambal Kabeuki</span>
+          <span class="partner-pill">Kopi Sekar Wangi</span>
+          <span class="partner-pill">Imah Teuweul Madu Kuningan</span>
+          <span class="partner-pill">Jacy</span>
+          <span class="partner-pill">Bawang Goreng Endul</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="reveal">
+        <span class="section-tag">Prestasi</span>
+        <h2>Pencapaian yang kami <em>banggakan</em></h2>
+        <p class="section-lead">
+          Kerja keras dan dedikasi tim Pondok Kata RZ telah menghasilkan
+          pengakuan dan dukungan dari berbagai pihak.
+        </p>
+      </div>
+      <div class="achieve-grid">
+        <div class="achieve-card reveal">
+          <div class="achieve-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+              />
+            </svg>
+          </div>
+          <div class="achieve-title">Bantuan Pemerintah Kemendikbud</div>
+          <p class="achieve-desc">
+            Lolos seleksi bantuan pemerintah dari Kemendikbud Badan Bahasa tahun
+            2024 untuk pengembangan program literasi.
+          </p>
+        </div>
+        <div class="achieve-card reveal">
+          <div class="achieve-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+              />
+            </svg>
+          </div>
+          <div class="achieve-title">Program CSR Non PUMK 2025</div>
+          <p class="achieve-desc">
+            Mendapatkan dukungan tanggung jawab sosial dan lingkungan Non PUMK
+            untuk Sarana dan Prasarana Pendidikan Tahun 2025.
+          </p>
+        </div>
+        <div class="achieve-card reveal">
+          <div class="achieve-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 6.253v13m0-13C10.833 5.083 9.083 4 7 4a7 7 0 00-5 2v13a7 7 0 015-2c2.083 0 3.833 1.083 5 2.253m0-13C13.167 5.083 14.917 4 17 4a7 7 0 015 2v13a7 7 0 00-5-2c-2.083 0-3.833 1.083-5 2.253"
+              />
+            </svg>
+          </div>
+          <div class="achieve-title">Antologi Aku, Buku, dan TBM</div>
+          <p class="achieve-desc">
+            Ketua TBM Vera Verawati berhasil menerbitkan antologi dalam Forum
+            TBM sebagai wujud nyata kontribusi literasi nasional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team">
+      <div class="team-header reveal">
+        <span class="section-tag">Tim Kami</span>
+        <h2>Orang-orang di balik <em>gerakan ini</em></h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card leader reveal">
+          <div class="team-avatar">V</div>
+          <div class="team-name">Vera Verawati</div>
+          <div class="team-role">Ketua</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">D</div>
+          <div class="team-name">Delia Anggraeni</div>
+          <div class="team-role">Sekretaris</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">L</div>
+          <div class="team-name">Leni Nur'aeni</div>
+          <div class="team-role">Bendahara</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">E</div>
+          <div class="team-name">Eti Suhati</div>
+          <div class="team-role">Anggota</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">S</div>
+          <div class="team-name">Surati</div>
+          <div class="team-role">Anggota</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">N</div>
+          <div class="team-name">Nabila Rubi Ahdina</div>
+          <div class="team-role">Anggota</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">N</div>
+          <div class="team-name">Nayla Ainaika Aulia</div>
+          <div class="team-role">Anggota</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">N</div>
+          <div class="team-name">Najwa Tsabitah Rana</div>
+          <div class="team-role">Anggota</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">A</div>
+          <div class="team-name">Azka Mumtazia Azzahra</div>
+          <div class="team-role">Anggota</div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar">R</div>
+          <div class="team-name">Raisya Halimatussadiah</div>
+          <div class="team-role">Anggota</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONASI -->
+    <section id="donasi">
+      <div class="donasi-inner">
+        <!-- Kiri: info donasi -->
+        <div class="reveal">
+          <span class="section-tag">Donasi &amp; Dukungan</span>
+          <h2>Setiap kontribusi <em>berarti</em> bagi kami</h2>
+          <p class="section-lead">
+            Bantuan Anda membantu kami menyediakan lebih banyak buku, program
+            literasi, dan kegiatan edukatif bagi anak-anak Kuningan.
+          </p>
+          <div class="impact-list">
+            <div class="impact-item">
+              <div class="impact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.253v13m0-13C10.833 5.083 9.083 4 7 4a7 7 0 00-5 2v13a7 7 0 015-2c2.083 0 3.833 1.083 5 2.253m0-13C13.167 5.083 14.917 4 17 4a7 7 0 015 2v13a7 7 0 00-5-2c-2.083 0-3.833 1.083-5 2.253"
+                  />
+                </svg>
+              </div>
+              <div class="impact-text">
+                <strong>Koleksi Buku</strong>Menambah koleksi buku bacaan untuk
+                anak-anak
+              </div>
+            </div>
+            <div class="impact-item">
+              <div class="impact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <div class="impact-text">
+                <strong>Program Anak</strong>Mendukung kegiatan edukatif dan
+                kreatif
+              </div>
+            </div>
+            <div class="impact-item">
+              <div class="impact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <div class="impact-text">
+                <strong>Pelestarian Budaya</strong>Menjaga permainan tradisional
+                dan kearifan lokal
+              </div>
+            </div>
+            <div class="impact-item">
+              <div class="impact-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  />
+                </svg>
+              </div>
+              <div class="impact-text">
+                <strong>Operasional TBM</strong>Membantu keberlangsungan
+                kegiatan rutin
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: kartu rekening BRI -->
+        <div class="rek-wrap reveal">
+          <div class="rek-card" id="rekCard" onclick="copyRekening()">
+            <div class="rek-shine"></div>
+            <div class="rek-circle1"></div>
+            <div class="rek-circle2"></div>
+            <div class="rek-top">
+              <div>
+                <div class="rek-bank-label">Bank Rakyat Indonesia</div>
+                <div class="rek-bank-name">BRI</div>
+              </div>
+              <div class="rek-chip"></div>
+            </div>
+            <div class="rek-number">0133-01-023547-53-1</div>
+            <div class="rek-bottom">
+              <div>
+                <div class="rek-holder-label">Atas Nama</div>
+                <div class="rek-holder-name">TBM Pondok Kata RZ</div>
+              </div>
+              <button
+                class="rek-copy-btn"
+                id="copyBtn"
+                onclick="
+                  event.stopPropagation();
+                  copyRekening();
+                "
+              >
+                <svg viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"
+                  />
+                </svg>
+                Salin Nomor
+              </button>
+            </div>
+          </div>
+
+          <div class="rek-note">
+            <p>
+              Setelah transfer, mohon konfirmasi via WhatsApp atau Instagram
+              kami dengan menyertakan nama, nominal, dan bukti transfer.<br /><br />
+              <strong
+                >Terima kasih — setiap rupiah adalah cahaya literasi untuk
+                generasi Kuningan. 🌟</strong
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-wrapper">
+        <div class="reveal">
+          <span class="section-tag">Hubungi Kami</span>
+          <h2>Mari <em>terhubung</em> bersama</h2>
+          <p class="section-lead">
+            Punya pertanyaan, ingin berkolaborasi, atau ingin bergabung sebagai
+            anggota? Kami senang mendengar dari Anda.
+          </p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Alamat</div>
+              <div class="contact-detail-value">
+                Desa Bojong Gang Cijambu RT 02/RW 01 No.72<br />Kramatmulya,
+                Kuningan, Jawa Barat
+              </div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value">tbmpondokkatarz@gmail.com</div>
+            </div>
+          </div>
+          <div class="social-row">
+            <a
+              href="https://instagram.com/tbm_pondokkatarz"
+              target="_blank"
+              class="social-btn"
+            >
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              @tbm_pondokkatarz
+            </a>
+            <a href="https://facebook.com" target="_blank" class="social-btn">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+                />
+              </svg>
+              TBM Pondok Kata RZ
+            </a>
+          </div>
+        </div>
+        <div class="contact-form reveal">
+          <form action="https://formspree.io/f/xojpvngl" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">Nama Depan</label>
+                <input
+                  type="text"
+                  id="fname"
+                  name="fname"
+                  placeholder="Budi"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="lname">Nama Belakang</label>
+                <input
+                  type="text"
+                  id="lname"
+                  name="lname"
+                  placeholder="Santoso"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Alamat Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="budi@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="subject">Keperluan</label>
+              <select id="subject" name="subject">
+                <option value="">Pilih keperluan…</option>
+                <option value="bergabung">Bergabung sebagai anggota</option>
+                <option value="kolaborasi">Kolaborasi / Kemitraan</option>
+                <option value="donasi">Donasi &amp; Bantuan</option>
+                <option value="kunjungan">Kunjungan</option>
+                <option value="lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Pesan</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tulis pesan Anda di sini…"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="form-submit">Kirim Pesan →</button>
+            <p class="form-note">
+              Kami akan membalas pesan Anda dalam 1–2 hari kerja.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>
+        © 2025 <strong>TBM Pondok Kata RZ</strong>. Semua hak dilindungi.
+      </div>
+      <div>Dibuat dengan ❤ untuk literasi dan budaya Kuningan</div>
+      <div>
+        <a href="https://instagram.com/tbm_pondokkatarz" target="_blank"
+          >Instagram</a
+        >
+      </div>
+    </footer>
+
+    <script>
+      // Navbar scroll
+      var navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", function () {
+        navbar.classList.toggle("scrolled", window.scrollY > 50);
+      });
+
+      // Scroll reveal
+      var reveals = document.querySelectorAll(".reveal");
+      var revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry, i) {
+            if (entry.isIntersecting) {
+              setTimeout(function () {
+                entry.target.classList.add("visible");
+              }, i * 80);
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      // Mobile menu
+      var menuOpen = false;
+      document
+        .getElementById("hamburger")
+        .addEventListener("click", function () {
+          menuOpen = !menuOpen;
+          var links = document.querySelector(".nav-links");
+          var cta = document.querySelector(".nav-cta");
+          if (menuOpen) {
+            links.style.cssText =
+              "display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--cream);padding:1.5rem 5% 2rem;gap:1.25rem;border-bottom:1px solid rgba(0,0,0,.08);z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.08);";
+            cta.style.display = "block";
+          } else {
+            links.style.cssText = "";
+            cta.style.display = "";
+          }
+        });
+
+      // Toast
+      var toastTimer = null;
+      function showToast() {
+        var toast = document.getElementById("toast");
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2500);
+      }
+
+      // Copy rekening
+      function copyRekening() {
+        var number = "013301023547531";
+        var btn = document.getElementById("copyBtn");
+        var checkIcon =
+          '<svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+        var orig = btn.innerHTML;
+
+        function onCopied() {
+          btn.innerHTML = checkIcon + " Tersalin!";
+          btn.classList.add("copied");
+          showToast();
+          setTimeout(function () {
+            btn.innerHTML = orig;
+            btn.classList.remove("copied");
+          }, 2500);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(number)
+            .then(onCopied)
+            .catch(function () {
+              fallback(number, onCopied);
+            });
+        } else {
+          fallback(number, onCopied);
+        }
+      }
+
+      function fallback(text, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0;";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          cb();
+        } catch (e) {
+          alert("Nomor rekening: " + text);
+        }
+        document.body.removeChild(ta);
+      }
+    </script>
+  </body>
+</html>
